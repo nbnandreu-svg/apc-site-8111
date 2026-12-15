@@ -1,0 +1,105 @@
+/* Same three-card grid as the initial site. Only the figures rotate. */
+#scale {padding-block:clamp(52px,5.25vw,90px)}
+#scale .bento-geo-title {letter-spacing:-.04em}
+#scale .bento-geo-title span {display:block}
+#scale .bento-photo {object-position:50% 62%;filter:saturate(.75)}
+#scale .bento-thesis-visual img {position:absolute;inset:0;object-position:64% 50%}
+.footprint-data {
+  display:grid;grid-template-rows:auto 1fr auto;container-type:inline-size;
+  padding:clamp(20px,1.7vw,28px) clamp(24px,2.38vw,36px) clamp(15px,1.45vw,22px);
+}
+.footprint-head,.footprint-nav {display:flex;align-items:center;gap:8px}
+.footprint-head {justify-content:flex-end}
+.footprint-data button {
+  position:relative;cursor:pointer;background:none;color:#edf5f4;border:none;
+  margin:0;padding:0;display:grid;place-items:center;flex-shrink:0;
+}
+.footprint-data button:focus-visible {outline:2px solid #5ae1d2;outline-offset:3px}
+.footprint-head button,.footprint-data .fp-play {
+  border-radius:50%;border:1px solid #ffffff45;width:38px;height:38px;transition:background .22s;
+}
+.footprint-data button:is(:hover,:focus-visible):not(.fp-track) {background:#ffffff16}
+.footprint-stats {
+  display:grid;align-self:center;align-items:start;position:relative;color:#f1f7f6;
+  margin:12px 0;
+}
+.footprint-stats p {
+  grid-area:1/1;margin:0;font-size:clamp(17px,4.25cqw,21px);font-weight:440;
+  line-height:1.28;letter-spacing:-.022em;opacity:0;visibility:hidden;
+  transform:translateY(-13px);transition:opacity .22s,transform .28s, visibility 0s .28s;
+  text-wrap:balance;
+}
+.footprint-stats p.current {
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity .4s .21s,transform .48s cubic-bezier(.16,.7,.25,1) .21s;
+}
+.footprint-stats strong,.bento-thesis-body strong {
+  color:var(--mint,#2cd5c4);font-weight:550;white-space:nowrap;
+}
+#scale .footprint-stats p {
+  align-self:center;font-size:clamp(23px,6.65cqw,35px);line-height:1.13;
+  letter-spacing:-.04em;font-weight:510;text-wrap:pretty;
+}
+#scale .bento-thesis-body {container-type:inline-size}
+#scale .bento-thesis-body h3 {
+  font-size:clamp(17px,8cqw,30px);letter-spacing:-.035em;font-weight:510;
+  line-height:1.2;color:#f1f7f6;margin:0;text-wrap:balance;
+}
+#scale .bento-thesis-body strong {display:block;font-size:1.21em;line-height:1.24}
+#scale .bento-thesis-visual img {object-position:55% 60%}
+.footprint-nav .fp-track {height:38px;flex:1}
+.fp-track:before,.fp-track span {
+  content:"";width:100%;height:3px;position:absolute;top:calc(50% - 1.5px);border-radius:3px;
+  background:#ffffff31;transform-origin:left;
+}
+.fp-track[aria-pressed=true]:before,.fp-track:hover:before {background:#67e7d47a}
+.fp-track span {background:var(--mint);transform:scaleX(0)}
+.footprint-data .fp-play {margin-inline-start:10px}
+.fp-play.paused path:first-child,.fp-play:not(.paused) path:last-child {display:none}
+@media (min-width:1081px) {
+  #scale .bento-right {grid-template-rows:1.08fr .92fr}
+  #scale .bento-thesis {min-height:256px}
+}
+@media (min-width:901px) and (max-width:1080px) {
+  #scale .bento-grid {grid-template-columns:1.08fr 1fr;gap:14px}
+  #scale .bento-right {grid-template-columns:1fr;grid-template-rows:1.1fr 1fr;gap:14px}
+  #scale .bento-main {gap:20px;padding:24px 20px 20px}
+  #scale .bento-main-top {margin:auto 0}
+  #scale .bento-photo-wrap {aspect-ratio:auto;min-height:256px;flex:1}
+  #scale .bento-photo {position:absolute;inset:0}
+  #scale .bento-thesis {min-height:236px;gap:16px;padding:16px}
+  #scale .bento-thesis-body {gap:14px;padding:6px 0}
+}
+@media (max-width:900px) {
+  #scale .bento-photo-wrap {aspect-ratio:2.25}
+  #scale .bento-thesis {gap:16px;padding:16px}
+  #scale .bento-thesis-body {padding:8px 0}
+  #scale .bento-grid,#scale .bento-right {gap:14px}
+  #scale .bento-main {padding:22px;gap:10px}
+  #scale .bento-geo-title {font-size:clamp(19px,5.9vw,31px)}
+  #scale .bento-thesis-visual {position:relative}
+  .footprint-data {min-height:280px;padding:20px 24px 16px}
+
+}
+@media (max-width:540px) {
+  #scale {padding-block:38px}
+  #scale .bento-main {padding:24px 16px 16px}
+  #scale .bento-photo-wrap {aspect-ratio:1.75}
+  #scale .bento-card {border-radius:22px}
+  #scale .bento-geo-title {font-size:clamp(18px,5.65vw,27px)}
+  .footprint-data {padding:16px 20px 13px}
+  #scale .footprint-stats p {font-size:clamp(20px,7.35cqw,28px)}
+  #scale .bento-thesis {display:grid;grid-template-columns:30% 1fr;gap:12px;padding:13px}
+  #scale .bento-thesis-visual {height:100%;width:100%;min-height:145px}
+  #scale .bento-thesis-body {min-width:0}
+  #scale .bento-thesis-body h3 {font-size:8.25cqw}
+}
+@media (max-width:374px) {
+  #scale .bento-thesis {grid-template-columns:1fr}
+  #scale .bento-thesis-visual {min-height:0;height:112px}
+  #scale .bento-thesis-body h3 {text-align:center;font-size:8cqw}
+}
+@media (prefers-reduced-motion:reduce) {
+  .footprint-stats p,.footprint-stats p.current {transition:none;transform:none}
+  .fp-track[aria-pressed=true]:before {background:var(--mint)}
+}

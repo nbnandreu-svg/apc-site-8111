@@ -1,0 +1,232 @@
+/* The switch stays in the same header slot as the visitor scrolls. */
+.theme-toggle {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;
+  border:1px solid #879a9a70;border-radius:50%;background:transparent;
+  color:inherit;cursor:pointer;transition:background .2s,border-color .2s;
+}
+.theme-toggle[hidden] {display:none}
+html[data-appearance] .theme-toggle[hidden] {display:grid;visibility:hidden}
+.theme-toggle:hover {background:#80aca622;border-color:currentColor}
+.theme-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.theme-toggle[aria-checked=false] .moon,.theme-toggle[aria-checked=true] .sun {display:none}
+.header-inner :is(.main-nav a,.btn-header) {white-space:nowrap}
+@media (min-width:901px) and (max-width:1150px) {
+  .header-inner {gap:12px}
+  .header-actions {gap:9px}
+  .header-inner .main-nav {gap:1.13vw}
+  .header-inner .brand .apc-wordmark {width:min(18vw,208px);height:auto}
+  .header-inner .btn-header {padding-inline:13px}
+}
+@media (min-width:901px) and (max-width:960px) {
+  .header-inner {width:calc(100% - 48px)}
+  .header-inner .brand .apc-wordmark {width:16.5vw}
+}
+@media (max-width:900px) {
+  .header-actions {gap:8px}
+  .header-inner .brand .apc-wordmark {width:min(228px,calc(100vw - 150px));height:auto}
+  .header-inner .burger {flex:none;color:inherit}
+}
+
+/* Preserve the current palette by default. Change the surfaces, text and
+   accent separately from the white copy set over photography and video. */
+html[data-appearance=light] {
+  color-scheme:light;
+  --paper:#f8fbfa;
+  --tint:#edf5f2;
+  --line-soft:#d1dfdb;
+  --line-strong:#afc5bf;
+  --bg-hero:var(--paper);
+  --bg-dark:var(--paper);
+  --bg-dark-elev:white;
+  --bg-card-dark:#fff;
+  --border-dark:var(--line-soft);
+  --border-dark-strong:var(--line-strong);
+  --ink-light:#102624;
+  --ink-light-muted:#435b57;
+  --ink-light-dim:#526a65;
+  --mint:#007d70;
+  --mint-bright:#006e62;
+  --mint-deep:#006b61;
+  background:var(--paper);
+}
+[data-appearance=light] body {background:var(--paper);color:var(--ink-light)}
+[data-appearance=light] ::selection {background:#a6f1e2;color:#102624}
+[data-appearance=light] #siteHeader:is(.is-dark,.is-light) {
+  color:var(--ink-light);background:#fcfefdde;border-color:#153f3521;
+  --brand-accent:var(--mint-deep);
+}
+[data-appearance=light] #siteHeader .btn-header,
+[data-appearance=light] .btn-ghost-dark {border-color:#163c384a;background:transparent;color:var(--ink-light)}
+[data-appearance=light] #siteHeader .btn-header:hover,
+[data-appearance=light] .btn-ghost-dark:hover {background:#dff2ed;border-color:#127869}
+[data-appearance=light] .mobile-menu {background:#f8fbfaf7}
+[data-appearance=light] .section-rail.is-dark {color:#355f5982}
+[data-appearance=light] .section-rail .rail-item.is-active {color:var(--mint-deep)}
+[data-appearance=light] .btn-primary {background:var(--ink-light);color:white}
+[data-appearance=light] .btn-primary:hover {background:var(--mint-deep);box-shadow:none}
+[data-appearance=light] .btn-pill-dark {
+  background:#e2f4ef;border-color:#94cfc1;color:var(--mint-deep);
+}
+[data-appearance=light] .btn-pill-dark:hover {background:var(--mint-deep);color:#fff;border-color:var(--mint-deep)}
+
+/* Recompose the two existing parallax layers as glass on a daylight ground. */
+[data-appearance=light] .hero-media {background:linear-gradient(120deg,#fff 34%,#ecf6f5 75%,#c9e6de)}
+[data-appearance=light] .hero-plane-far,
+[data-appearance=light] .hero-plane-mid {mix-blend-mode:multiply}
+[data-appearance=light] .hero-far-img {filter:invert(1) hue-rotate(174deg) contrast(1.04);opacity:.7}
+[data-appearance=light] .hero-plane-mid .hero-wheat {filter:invert(1) hue-rotate(173deg) contrast(1.1) saturate(.86)}
+[data-appearance=light] .hero-ambient-glow {background:radial-gradient(ellipse,#fff 8%,#ecfffb55 57%,transparent 73%)}
+[data-appearance=light] .hero-vignette {
+  background:linear-gradient(90deg,var(--paper),#f8fbfaee 34%,transparent 66%),
+             linear-gradient(0deg,var(--paper),transparent 16%,transparent 85%,#f8fbfa7a);
+}
+[data-appearance=light] .hero-near-canvas {filter:brightness(.5) saturate(1.7);opacity:.68}
+@media (min-width:901px) and (max-width:1150px) {
+  [data-appearance=light] .hero-vignette {
+    background:linear-gradient(90deg,var(--paper),#f8fbfaf2 43%,#f8fbfad9 57%,transparent 73%),
+               linear-gradient(0deg,var(--paper),transparent 16%,transparent 85%,#f8fbfa7a);
+  }
+}
+@media (max-width:900px) {
+  [data-appearance=light] .hero-vignette {
+    background:linear-gradient(90deg,#f8fbfae8,transparent 105%),
+               linear-gradient(0deg,var(--paper) 5%,#f8fbfad9 39%,#f8fbfa66 76%,#f8fbfa66);
+  }
+}
+
+/* Regional reach and the moving headline. */
+[data-appearance=light] #scale .bento-grid {background:var(--line-soft);border-color:var(--line-soft)}
+[data-appearance=light] #scale .bento-card {background:#fff}
+[data-appearance=light] #scale .bento-main {background:linear-gradient(135deg,#e9f5f1,#fff 78%)}
+[data-appearance=light] #scale .bento-thesis,
+[data-appearance=light] #scale[data-entry=split] .bento-card:after {background:#f0f7f5}
+[data-appearance=light] #scale :is(.footprint-stats,.bento-thesis-body h3,.footprint-data button) {color:var(--ink-light)}
+[data-appearance=light] #scale .footprint-head button {border-color:var(--line-strong)}
+[data-appearance=light] #scale .footprint-head button:is(:hover,:focus-visible) {background:#e2f4ef}
+[data-appearance=light] #scale button:focus-visible {outline-color:var(--mint-deep)}
+[data-appearance=light] .fp-track:before {background:var(--line-soft)}
+[data-appearance=light] .fp-track:is([aria-pressed=true],:hover):before {background:#78bbaf}
+[data-appearance=light] .manifesto-section {border-color:var(--line-soft);background:radial-gradient(ellipse at 50% 50%,#e6f4f0,transparent 72%),var(--paper)}
+[data-appearance=light] .wide-entry .manifesto-row-top {--rgb:16 38 36}
+[data-appearance=light] .wide-entry .manifesto-row-bottom {--rgb:0 125 112}
+[data-appearance=light] #manifesto:not(.wide-entry) .is-outline {color:var(--mint);-webkit-text-stroke-color:var(--mint)}
+[data-appearance=light] .index .core-line {background:linear-gradient(90deg,transparent,#52a798,transparent)}
+[data-appearance=light] .index .manifesto-core .core-text {color:var(--ink-light)}
+@media(prefers-reduced-motion:no-preference) {
+  [data-appearance=light] .index .manifesto-core .core-text {
+    background-image:linear-gradient(99deg,#102624 36%,#00786b 45%,#008477 50%,#007567 54%,#526a65 62%);
+  }
+}
+
+/* Preserve the dark photographic overlays inside the otherwise light page. */
+[data-appearance=light] .edition {color:var(--ink-light);background:var(--paper)}
+[data-appearance=light] .edition :is(.case,.panel,.business) {
+  color:#f8faf9;
+  --mint:#2cd5c4;--mint-bright:#4ef0d6;--accent:var(--mint);
+}
+[data-appearance=light] .edition .industry-list,
+[data-appearance=light] .edition .industry-list button {border-color:var(--line-soft)}
+[data-appearance=light] .edition .industry-list button {color:var(--ink-light-muted)}
+[data-appearance=light] .edition .industry-list button:is(:hover,[aria-selected=true]) {color:var(--mint-deep)}
+[data-appearance=light] .edition .industry-detail p {color:var(--ink-light)}
+[data-appearance=light] .edition .industry-detail .btn-pill-dark:is(:hover,:focus-visible) {background:var(--mint-deep);color:#fff}
+[data-appearance=light] .edition .controls .circle {border-color:var(--line-strong)}
+[data-appearance=light] .edition .controls .circle:hover {background:#dff2ed}
+[data-appearance=light] #clients .partner-top h3 {color:var(--ink-light-muted)}
+[data-appearance=light] .edition .partners {border-color:var(--line-soft)}
+[data-appearance=light] #clients .logos img,
+[data-appearance=light] .founder-list img {filter:brightness(0) saturate(100%) invert(15%) sepia(10%) saturate(1300%) hue-rotate(119deg)}
+[data-appearance=light] .edition .detail-copy .action {background:var(--mint-deep);color:white}
+[data-appearance=light] .edition .detail-copy .action:hover {background:var(--ink-light)}
+
+/* The contact section and the slide-in sheet use the same fields. */
+[data-appearance=light] #contact {color:var(--ink-light);background:linear-gradient(120deg,#f6faf8,#e8f4f0)}
+[data-appearance=light] #leadDrawer,
+[data-appearance=light] #leadDrawer .sheet-head {background:var(--paper);color:var(--ink-light);border-color:var(--line-soft)}
+[data-appearance=light] #leadDrawer::backdrop {background:#0e292755}
+[data-appearance=light] #leadDrawer .sheet-close {color:var(--ink-light);border-color:var(--line-strong)}
+[data-appearance=light] #leadDrawer .sheet-close:hover {color:var(--mint-deep);border-color:currentColor}
+[data-appearance=light] :is(#contact,#leadDrawer) .form-roles {border-color:var(--line-strong)}
+[data-appearance=light] :is(#contact,#leadDrawer) :is(.role-tab,.field span,.form-consent,.direct-label) {color:var(--ink-light-muted)}
+[data-appearance=light] :is(#contact,#leadDrawer) .role-tab.is-active {color:var(--mint-deep);border-color:currentColor}
+[data-appearance=light] #leadDrawer .role-tab.is-active {box-shadow:inset 0 -2px currentColor}
+[data-appearance=light] :is(#contact,#leadDrawer) .field :is(input,textarea,select) {
+  color-scheme:light;color:var(--ink-light);background-color:#fff;border-color:#a6bdb8;
+}
+[data-appearance=light] :is(#contact,#leadDrawer) .field :is(input,textarea,select):focus {
+  border-color:var(--mint);outline:2px solid #007d7026;
+}
+[data-appearance=light] :is(#contact,#leadDrawer) :is(input,textarea)::placeholder {color:#5e726f}
+[data-appearance=light] :is(#contact,#leadDrawer) .form-submit {background:var(--ink-light);color:white}
+[data-appearance=light] :is(#contact,#leadDrawer) .form-submit:hover {background:var(--mint-deep)}
+[data-appearance=light] :is(#contact,#leadDrawer) :is(.form-status,.form-consent a) {color:var(--mint-deep)}
+[data-appearance=light] :is(#contact,#leadDrawer) .form-status.is-error {color:#a02f1d}
+[data-appearance=light] .site-footer {background:var(--paper);color:var(--ink-light)}
+[data-appearance=light] .footer-brand {color:var(--ink-light)}
+[data-appearance=light] .footer-grid {border-color:var(--line-soft)}
+[data-appearance=light] .footer-social-pill {border-color:var(--line-strong)}
+
+/* About and contacts. */
+[data-appearance=light] .subpage-hero {background:var(--paper);color:var(--ink-light)}
+[data-appearance=light] .subpage-hero .subpage-hero-scrim {
+  background:linear-gradient(90deg,#f8fbfafc,#f8fbfaed 36%,#f8fbfa30 96%),
+             linear-gradient(0deg,#f8fbfa 1%,#f8fbfabb 21%,transparent 55%,#f8fbfa77);
+}
+[data-appearance=light] .hero-pillars {border-color:var(--line-strong)}
+[data-appearance=light] .band-dark {background:var(--tint)}
+[data-appearance=light] .years:before {background:linear-gradient(90deg,var(--mint),var(--line-strong))}
+[data-appearance=light] .contacts-hero {background:linear-gradient(145deg,#fff,var(--tint))}
+[data-appearance=light] .contacts-hero .press {color:var(--ink-light)}
+@media(max-width:900px) {
+  [data-appearance=light] .subpage-hero .subpage-hero-scrim {
+    background:linear-gradient(110deg,#f8fbfafc,#f8fbfabe),linear-gradient(0deg,var(--paper),transparent 65%);
+  }
+}
+
+/* Keep the landscape clear to the right of the title and shade the facts. */
+@media(min-width:901px){
+  [data-appearance=light] #aboutHero .subpage-hero-scrim {
+    background:linear-gradient(90deg,#f8fbfafc,#f8fbfaef 35%,#f8fbfabe 52%,transparent 83%),
+               linear-gradient(0deg,#f8fbfa 2%,#f8fbfaee 21%,transparent 58%,#f8fbfa52);
+  }
+}
+@media(max-width:900px){
+  [data-appearance=dark] #aboutHero .subpage-hero-scrim {
+    background:linear-gradient(90deg,#020608e8,#03070666 93%),
+               linear-gradient(0deg,#020708f5,transparent 46%,#03060766);
+  }
+}
+
+/* Pages opened from the animated titles. */
+[data-appearance=light]::view-transition {background:var(--paper)}
+[data-appearance=light] .role-integrator .role-hero {background:radial-gradient(ellipse at 75% 48%,#d1eee7,transparent 58%),var(--paper)}
+[data-appearance=light] .role-integrator :is(.role-intro,.role-back,.sample-detail,.sample-text span,.sample-choice) {color:var(--ink-light-muted)}
+[data-appearance=light] .role-integrator :is(.sample-choice:hover,.sample-choice[aria-selected=true],.role-back:hover,.role-skip:hover) {color:var(--mint-deep)}
+[data-appearance=light] .role-integrator .sample-choices:before {background:var(--line-strong)}
+[data-appearance=light] .role-integrator .sample-choice:before {box-shadow:0 0 0 5px var(--paper)}
+[data-appearance=light] .role-integrator .sample-choice[aria-selected=true]:before {box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--mint)}
+[data-appearance=light] .role-action:hover {color:#a1f7e8}
+[data-appearance=light] .role-expertise .joint {background:var(--tint);color:var(--ink-light)}
+[data-appearance=light] .role-expertise .research-notes p {color:var(--ink-light-muted)}
+[data-appearance=light] .role-expertise .research-notes a,
+[data-appearance=light] .role-expertise .peer:hover {color:var(--mint-deep)}
+[data-appearance=light] .role-expertise :is(.research-notes article,.peer) {border-color:var(--line-strong)}
+
+/* Media archive and article pages. */
+[data-appearance=light] .press-page {
+  --press-muted:var(--ink-light-dim);--press-line:var(--line-soft);--press-color:var(--mint-deep);
+}
+[data-appearance=light] .press-page :is(.press-archive,.press-story,.press-related) {background:var(--paper);color:var(--ink-light)}
+[data-appearance=light] .press-page :is(.period-control,.press-prose p:first-child) {color:var(--ink-light)}
+[data-appearance=light] .period-control select {color-scheme:light}
+[data-appearance=light] .press-prose {color:#2c4341}
+[data-appearance=light] .press-lead .press-meta {color:var(--ink-light-muted)}
+@media(min-width:751px) {
+  [data-appearance=light] .press-item.press-lead {background:var(--tint)}
+  [data-appearance=light] .press-lead .press-photo {background:var(--tint)}
+  [data-appearance=light] .press-lead .press-photo:after {background:linear-gradient(90deg,var(--tint),#edf5f2e8 16%,transparent 76%)}
+  [data-appearance=light] #agroexpert.press-lead .press-photo:after {background:linear-gradient(90deg,var(--tint),#edf5f2aa 12%,transparent 38%)}
+}
+@media(min-width:751px) and (max-width:980px) {
+  [data-appearance=light] .press-lead .press-photo:after {background:linear-gradient(90deg,var(--tint),#edf5f2ed 36%,transparent)}
+}

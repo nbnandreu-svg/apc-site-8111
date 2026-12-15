@@ -1,0 +1,99 @@
+/* Partner marks sign off the case studies. */
+#cases #clients {padding-block:clamp(38px,4.4vw,82px) 0}
+#clients .partner-top h3 {font-size:clamp(26px,2.4vw,46px);font-weight:520;letter-spacing:-.043em}
+#cases #clients .partners {padding-top:0;border:0}
+#cases #clients .logos {margin-top:clamp(24px,2.65vw,44px)}
+#clients .logos img {opacity:.78;transition:opacity .25s ease}
+#clients .logos img:hover {opacity:1}
+@media(max-width:730px){
+  #cases #clients {padding-top:42px}
+  #clients .partner-top {gap:12px}
+  #clients .logos {row-gap:20px}
+}
+#products .panels .farm-story .film {object-position:54% center}
+#products .panels .farm-story.expanded .film {height:91%}
+#products .panels .farm-story:not(.expanded) .film {object-position:50% 46%}
+#products .panels .farm-story.expanded:after {background:linear-gradient(0deg,#030f12 14%,#030f12c9 37%,#030f121c 53%,transparent 65%)}
+@media(min-width:811px) and (max-width:1100px){
+  #products .panels .farm-story.expanded .film {height:73%}
+}
+.bio-process canvas {object-position:center}
+@media(prefers-reduced-motion:no-preference) {
+  #products .panels .panel {transition:flex .66s cubic-bezier(.36,.07,.17,1)}
+  #products .panels .panel :is(.film,.interpretation) {
+    scale:1.095;transform-origin:center 34%;
+    transition:scale .86s cubic-bezier(.24,.55,.19,1),filter .46s ease,object-position .65s ease;
+  }
+  #products .panels .panel.expanded :is(.film,.interpretation) {scale:1}
+  #products .panels .panel .panel-copy {
+    opacity:0;translate:0 12px;transition:opacity .13s,translate .24s;
+  }
+  #products .panels .panel.expanded .panel-copy {
+    opacity:1;translate:0;transition:opacity .38s .19s,translate .54s .17s var(--ease);
+  }
+  #products .panels.instant .panel,#products .panels.instant .panel :is(.panel-copy,.film,.interpretation) {transition:none}
+}
+@media(max-width:810px) and (prefers-reduced-motion:no-preference){
+  #products .panels .panel {transition:height .52s var(--ease)}
+  #products .panels .panel .panel-copy {transition:opacity .13s,translate .24s,height .48s var(--ease)}
+  #products .panels .panel.expanded .panel-copy {transition:opacity .33s .18s,translate .46s .14s var(--ease),height .52s var(--ease)}
+}
+@media(max-width:540px){
+  #products .panels .farm-story.expanded .film {height:78%}
+}
+/* A continuous heading between the home page and the two role pages. */
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition {background:#05090a;pointer-events:none}
+  ::view-transition-group(apc-header) {z-index:8;animation-duration:.78s}
+  ::view-transition-old(apc-header) {animation:role-out .13s .42s linear both}
+  ::view-transition-new(apc-header) {animation:role-in .13s .42s linear both}
+  html[data-flight="back-expertise"]::view-transition-old(apc-header) {animation-delay:.08s}
+  html[data-flight="back-expertise"]::view-transition-new(apc-header) {animation-delay:.08s}
+  ::view-transition-group(apc-role) {z-index:6;animation-duration:.85s;animation-timing-function:cubic-bezier(.58,.015,.15,1)}
+  ::view-transition-old(apc-role),::view-transition-new(apc-role) {width:100%;height:100%;mix-blend-mode:normal;object-fit:fill}
+  ::view-transition-old(apc-role) {animation:role-out .17s .42s ease-in both}
+  ::view-transition-new(apc-role) {animation:role-in .18s .4s ease-out both}
+  ::view-transition-group(root) {animation-duration:.85s;z-index:0}
+  ::view-transition-old(root) {animation:role-out .25s ease both}
+  ::view-transition-new(root) {animation:role-in .52s .17s ease both}
+  ::view-transition-group(apc-intro),::view-transition-group(apc-skip),::view-transition-group(apc-machine),
+  ::view-transition-group(apc-study),::view-transition-group(apc-sample) {z-index:2;animation-duration:.85s}
+  ::view-transition-new(apc-intro),::view-transition-new(apc-skip),::view-transition-new(apc-sample) {
+    animation:role-rise .39s .485s var(--ease) both;
+  }
+  ::view-transition-new(apc-skip) {animation-delay:.515s}
+  ::view-transition-new(apc-machine) {animation:role-circuit .68s .22s var(--ease) both}
+  ::view-transition-new(apc-study) {animation:role-rise .45s .46s var(--ease) both}
+  ::view-transition-old(apc-intro),::view-transition-old(apc-skip),::view-transition-old(apc-study),
+  ::view-transition-old(apc-sample),::view-transition-old(apc-machine) {animation:role-out .23s ease-in both}
+  html[data-flight="into-expertise"]::view-transition-new(root) {animation:role-paper .62s .09s cubic-bezier(.65,.02,.22,.99) both}
+  html[data-flight="back-expertise"]::view-transition-old(root) {animation:role-paper .54s cubic-bezier(.65,.02,.22,.99) reverse both}
+  html[data-flight="back-expertise"]::view-transition-new(root) {animation:role-in .46s .32s ease both}
+  html[data-flight="back-expertise"]::view-transition-old(apc-role) {animation-delay:.19s}
+  html[data-flight="back-expertise"]::view-transition-new(apc-role) {animation-delay:.17s}
+}
+@keyframes role-circuit {from{opacity:0;transform:translateX(6%) scale(.96);clip-path:inset(0 0 0 82%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes role-paper {from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@keyframes role-out {to{opacity:0}}
+@keyframes role-in {from{opacity:0}}
+@keyframes role-rise {from{opacity:0;transform:translateY(25px)}}
+
+/* Audience split */
+#routes .side {padding-block:clamp(25px,3vw,53px) clamp(27px,3.8vw,64px);gap:clamp(40px,6.8vw,126px);justify-content:flex-start}
+#routes .side small {color:inherit;opacity:.73;font-size:clamp(13px,1vw,18px);font-weight:440;line-height:1.45;letter-spacing:-.01em}
+#routes .side>div {margin:auto 0}
+#routes .side>span {margin-top:0;gap:14px;min-height:64px}
+#routes .side p {max-width:25em;line-height:1.48}
+#routes .side h2 {margin-top:0}
+#routes .side>span:after {content:"";flex:none;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-right:5px;transition:translate .24s}
+#routes .side:hover>span:after {translate:4px 0}
+#routes .gov>span {border-color:#18272740}
+@media(min-width:811px){#routes .side>span {font-size:clamp(15px,1.14vw,21px)}}
+@media(max-width:810px){
+ #routes .side {gap:36px}
+ #routes .side small {font-size:13px;text-wrap:pretty}
+ #routes .side>span {min-height:50px}
+}
+
+#routes .gov:before {opacity:.13}
+#routes .business:before {background-image:linear-gradient(#041011d4,#06141694,#010609e6),url(assets/img/project-platforms-terminal.webp)}

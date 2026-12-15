@@ -1,0 +1,93 @@
+/* Keep the same three cells and reading order for all entrances. */
+/* The document already reserves space for the fixed header. */
+#scale {scroll-margin-top:calc(20px - clamp(52px,5.25vw,90px))}
+#scale .bento-grid {
+  gap:1px;isolation:isolate;overflow:hidden;border-radius:16px;
+  background:#354342;border:1px solid #354342;
+}
+#scale .bento-right {gap:1px}
+#scale .bento-card {border-radius:0;border:none;background:#0a1011}
+#scale .bento-main {background:linear-gradient(135deg,#10201f,#090f10 77%)}
+#scale .bento-thesis {background:#0b1415}
+#scale .bento-photo-wrap {border-radius:8px;isolation:isolate}
+#scale .bento-photo-wrap:after {background:linear-gradient(180deg,#071d2017,#040e132e);mix-blend-mode:normal}
+#scale .field-view {position:absolute;inset:0;transform-origin:53% 48%;overflow:hidden}
+#scale .field-view img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.84) brightness(.93);transform:none}
+#scale .field-view svg {position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#scale .field-view path {stroke:#b0ffef;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:#0ecfb128;vector-effect:non-scaling-stroke}
+#scale .field-view path:nth-child(even) {fill:#11ac9430}
+#scale .bento-thesis-visual {border-radius:7px;isolation:isolate}
+#scale .bento-thesis-visual img {object-position:52% 43%;filter:saturate(.79) brightness(.95)}
+#scale .bento-thesis-body h3 {text-wrap:pretty}
+#clients .partner-top h3 {font-size:clamp(14px,1.14vw,19px);line-height:1.38;color:#a8b5b4;text-transform:uppercase;letter-spacing:.065em;font-weight:510;margin:0;text-wrap:balance}
+#clients .partner-top a {flex-shrink:0}
+#cases #clients .logos {margin-top:24px}
+@media(min-width:901px){
+  #scale .bento-thesis {padding:clamp(18px,1.8vw,30px)}
+  #scale .bento-main {gap:24px}
+}
+@media(max-width:900px){
+  #scale {scroll-margin-top:-20px}
+  #scale .bento-grid {border-radius:12px}
+  #clients .partner-top h3 {letter-spacing:.045em;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ #scale[data-entry] {--play:paused;--settle:cubic-bezier(.65,.02,.17,1)}
+ #scale.entry-running {--play:running}
+
+ /* The aerial view settles into its slot. The rest of the grid stays still. */
+ #scale[data-entry=field] .bento-main {overflow:visible}
+ #scale[data-entry=field] .bento-photo-wrap {
+   transform-origin:0 0;z-index:2;
+   animation:field-settle 1.45s var(--settle) var(--play) both;
+ }
+ #scale[data-entry=field] :is(.bento-main-top > *,.footprint-data > *,.bento-thesis > *) {
+   animation:coverage-ink .55s ease .83s var(--play) both;
+ }
+ #scale[data-entry=field] .bento-main-top h2 {animation-delay:.66s}
+ #scale[data-entry=field] .bento-thesis > * {animation-delay:.89s}
+ @keyframes field-settle {
+   from {transform:var(--from-field);clip-path:var(--field-crop);border-radius:0}
+   to {transform:translate(0,0) scale(1);clip-path:inset(0 round 8px);border-radius:8px}
+ }
+ @keyframes coverage-ink {from {opacity:0;transform:translateY(12px)}to {opacity:1;transform:none}}
+
+ /* Full-width movement from the left edge, including the frame and separators. */
+ #scale[data-entry=slide] {overflow:clip}
+ #scale[data-entry=slide] .bento-grid {
+   animation:frame-slide 1.32s cubic-bezier(.23,.66,.17,1) var(--play) both;
+ }
+ @keyframes frame-slide {from {transform:translateX(-100vw)}to {transform:none}}
+
+ /* Open the left and right cells outwards from the existing divider. */
+ #scale[data-entry=split] .bento-card:after {
+   content:"";position:absolute;inset:0;z-index:2;background:#091011;
+   border-left:1px solid #51dbc4;pointer-events:none;
+   animation:split-open 1.05s var(--settle) var(--play) both;
+ }
+ #scale[data-entry=split] .bento-main:after {
+   border:0;border-right:1px solid #51dbc4;animation-name:split-left;
+ }
+ #scale[data-entry=split] .footprint-data:after {animation-delay:.12s}
+ #scale[data-entry=split] .bento-thesis:after {animation-delay:.26s}
+ @keyframes split-left {from {transform:translateX(0)}to {transform:translateX(-101%)}}
+ @keyframes split-open {from {transform:translateX(0)}to {transform:translateX(101%)}}
+
+ #scale.plots-ready:not(.plots-visible) .field-view path {opacity:0}
+ #scale.plots-visible .field-view path {
+   animation:draw-lot 1.1s cubic-bezier(.22,.74,.21,1) calc(var(--order)*.105s) both;
+   stroke-dasharray:1;
+ }
+ #scale .field-view {transition:transform 1.4s cubic-bezier(.25,.55,.3,1)}
+ #scale:not([data-entry]) .bento-main:hover .field-view {transform:scale(1.025)}
+ @keyframes draw-lot {from{stroke-dashoffset:1;fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference) {
+ #scale[data-entry=field] .bento-photo-wrap {animation-duration:1.1s}
+ #scale[data-entry=field] :is(.bento-main-top > *,.footprint-data > *,.bento-thesis > *) {
+   animation-duration:.43s;animation-delay:.63s
+ }
+ #scale[data-entry=field] .bento-main-top h2 {animation-delay:.51s}
+ #scale[data-entry=slide] .bento-grid {animation-duration:1s}
+ #scale[data-entry=split] .bento-card:after {animation-duration:.78s}
+}

@@ -1,0 +1,48 @@
+#leadDrawer {
+  width:min(660px,100%);height:100%;height:100dvh;max-height:none;max-width:none;
+  position:fixed;inset:0 0 0 auto;margin:0;padding:0;box-sizing:border-box;border:0;
+  border-left:1px solid #ffffff20;border-radius:0;background:#0a1113;color:#f5fbfb;
+  font-family:var(--font-display);overscroll-behavior:contain;
+}
+#leadDrawer::backdrop {background:#020a0b99;backdrop-filter:blur(5px)}
+#leadDrawer[open] {animation:sheet-in .4s cubic-bezier(.16,.86,.27,1)}
+#leadDrawer.leaving {animation:sheet-out .22s ease-in both}
+@keyframes sheet-in {from {transform:translateX(100%)}to{transform:none}}
+@keyframes sheet-out {to{transform:translateX(100%)}}
+.lead-sheet {display:flex;flex-direction:column;min-height:100%;padding:0 7.3% max(32px,env(safe-area-inset-bottom))}
+#leadDrawer .sheet-head {display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:2;
+ background:#0a1113;padding:clamp(23px,5vh,58px) 0 clamp(20px,4.6vh,52px)}
+#leadDrawer h2 {margin:0;font:500 clamp(29px,5.6vw,48px)/1.06 var(--font-display);letter-spacing:-.05em}
+#leadDrawer .sheet-close {display:grid;place-items:center;flex:none;width:44px;height:44px;color:#dcf7f5;
+ background:none;border:1px solid #fff4;border-radius:50%;cursor:pointer}
+#leadDrawer .sheet-close:hover {color:var(--mint);border-color:currentColor}
+#leadDrawer .lead-form {border:0;border-radius:0;padding:0;gap:clamp(15px,2.4vh,30px);min-width:0;background:none}
+#leadDrawer .form-roles {display:grid;grid-template-columns:1fr 1.28fr 1fr;border:0;border-bottom:1px solid #ffffff3b;background:none;padding:0;gap:0;border-radius:0}
+#leadDrawer .role-tab {background:none;border:0;border-radius:0;color:#a6b2b1;font-size:16px;padding:12px 0 15px;letter-spacing:-.01em}
+#leadDrawer .role-tab.is-active {color:#58dfcc;box-shadow:inset 0 -2px #42d4c2}
+#leadDrawer .form-row-2 {display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}
+#leadDrawer .field {display:flex;gap:7px;min-width:0;flex-direction:column}
+#leadDrawer .field span {font:450 14px/1.35 var(--font-display);letter-spacing:0;text-transform:none;color:#b1bfbe}
+#leadDrawer .field :is(select,textarea,input) {display:block;width:100%;min-width:0;max-width:100%;padding:12px 14px;border:1px solid #ffffff29;background-color:#121d1f;
+  border-radius:9px;color:white;font:400 16px/1.4 var(--font-display);text-overflow:ellipsis;color-scheme:dark;box-sizing:border-box}
+#leadDrawer .field select {padding-right:29px}
+#leadDrawer .field :focus {border-color:#47d9c6;outline:none}
+#leadDrawer :is(input,textarea)::placeholder {color:#869492}
+#leadDrawer .form-footer {display:flex;align-items:flex-start;flex-direction:column;gap:17px}
+#leadDrawer .form-submit {min-height:50px;background:#fff;color:#081416;width:auto;padding-inline:30px}
+#leadDrawer .form-submit:hover {background:#63e4d7}
+#leadDrawer .form-consent,#leadDrawer .form-status {color:#a2b3b1;font-size:14px;line-height:1.45;margin:0}
+#leadDrawer .form-consent a {color:#e0e9e9}
+#leadDrawer .form-status:empty {display:none}
+#leadDrawer .form-status.is-error {color:#ffa997}
+#leadDrawer button:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+@media (max-width:540px){
+  .lead-sheet {padding-inline:20px}
+  #leadDrawer .sheet-head {padding:21px 0 18px}
+  #leadDrawer .role-tab {font-size:clamp(13px,3.8vw,16px)}
+  #leadDrawer .form-row-2 {grid-template-columns:1fr;gap:15px}
+  #leadDrawer .field {gap:4px}
+  #leadDrawer .field :is(select,textarea,input) {padding-block:9px}
+  #leadDrawer .form-submit {width:100%}
+}
+@media(prefers-reduced-motion:reduce){#leadDrawer[open],#leadDrawer.leaving {animation:none}}

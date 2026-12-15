@@ -1,0 +1,49 @@
+#scale .bento-grid {grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}
+#scale .bento-main {
+  justify-content:center;gap:clamp(8px,2vw,32px);padding:clamp(28px,3vw,52px) 2% 2%;
+  --sea:#4affe7;--land1:#618c90;--land2:#30b39e;--link:#61ecde;
+  background:radial-gradient(ellipse at 38% 74%,#0c3534,#091817 66%,#0a1112);
+}
+[data-appearance=light] #scale .bento-main {
+  --sea:#007669;--land1:#79a7b2;--land2:#27afa1;--link:#138478;
+  background:radial-gradient(ellipse at 28% 78%,#e0f6ef,#f6fcfb 64%,#fff);
+}
+#scale .bento-geo-title {letter-spacing:-.046em;font-size:clamp(26px,3.16vw,46px);max-width:none;line-height:1.12}
+#scale .bento-right {grid-template-rows:1.618fr 1fr;grid-template-columns:minmax(0,1fr)}
+#scale .bento-thesis {min-height:0;display:grid;grid-template-columns:30% minmax(0,1fr);gap:clamp(14px,1.5vw,25px);padding:clamp(16px,1.6vw,24px)}
+#scale .bento-thesis-visual {width:100%;position:relative;min-height:146px;aspect-ratio:auto;height:100%}
+#scale .bento-thesis-body {align-self:center;gap:0;padding:0}
+#scale .bento-thesis-body h3 {font-size:min(8.35cqw,26px)}
+#scale .footprint-data {padding:clamp(18px,2vw,32px) clamp(22px,2.55vw,42px) 12px}
+#scale .footprint-stats p {font-size:clamp(22px,7.3cqw,35px);line-height:1.16}
+#scale .footprint-stats strong {white-space:normal}
+.atlas {position:relative;width:100%;aspect-ratio:900/476;isolation:isolate;overflow:hidden}
+.atlas-land,.atlas-links {position:absolute;inset:0;width:100%;height:100%}
+.atlas-land {
+  background:linear-gradient(150deg,var(--land1) 23%,var(--land2) 53%,var(--land1) 89%);
+  mask:url("assets/russia-dots.svg") center/contain no-repeat;
+  -webkit-mask:url("assets/russia-dots.svg") center/contain no-repeat;
+}
+.atlas-links {color:var(--sea)}
+.atlas-links path {stroke:var(--link);stroke-width:1.5;stroke-opacity:.56;fill:none}
+.atlas-links circle {fill:currentColor}
+.atlas-links .hub {stroke:var(--bg-hero);stroke-width:2}
+.atlas-links .ping {stroke:currentColor;stroke-width:1.5;fill:none;animation:ping 3.9s var(--offset) infinite;transform-origin:center;transform-box:fill-box}
+.atlas-links .flow {filter:drop-shadow(0 0 3px var(--sea))}
+@keyframes ping {0%{transform:scale(.6);opacity:1}75%,100%{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce) {.atlas-links .ping,.atlas-links .flow {display:none}}
+@media(max-width:900px){
+  #scale .bento-grid {grid-template-columns:1fr}
+  #scale .bento-right {grid-template-rows:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #scale .bento-geo-title {font-size:clamp(19px,5.8vw,37px)}
+  #scale .bento-thesis-visual {min-height:140px}
+  #scale .bento-thesis-body h3 {font-size:8.38cqw}
+  #scale .footprint-data {min-height:240px}
+}
+@media(max-width:710px) {
+  #scale .bento-right {grid-template-columns:1fr;grid-template-rows:auto auto}
+  #scale .bento-main {gap:16px;padding:24px 2% 10px}
+  #scale .footprint-data {min-height:214px;padding:14px 20px 8px}
+  #scale .bento-thesis {padding:14px}
+  #scale .bento-thesis-visual {min-height:132px}
+}

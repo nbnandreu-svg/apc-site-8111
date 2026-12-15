@@ -1,0 +1,207 @@
+/* Editorial variant, 8104. Link affordance is typographic. */
+:root{--ink-light-muted:#b2bdbb}
+.hero-lead,.manifesto-note,.role-intro,.sample-text,.contact-lead,.thesis-quote{text-wrap:pretty}
+:is(.role-skip,.scope-items a,.joint-body a,.partner-top a,.side span,.example-link,.services .task .plain,.news .plain,.contact-all-link,.dir-head a,.reach a,.doc-links a){
+ text-decoration-line:underline;
+ text-decoration-thickness:1px;
+ text-underline-offset:.32em;
+ text-decoration-color:color-mix(in srgb,currentColor 42%,transparent);
+ transition:color .25s ease,text-decoration-color .25s ease;
+}
+:is(.role-skip:hover,.scope-items a:hover,.joint-body a:hover,.partner-top a:hover,.side:hover span,.example-link:hover,.services .task .plain:hover,.news .plain:hover,.contact-all-link:hover,.dir-head a:hover,.reach a:hover,.doc-links a:hover){
+ text-decoration-color:currentColor;
+}
+.side span{transition:color .24s,text-decoration-color .28s}
+.business:hover span,.example-link:hover{color:var(--mint-bright)}
+.gov:hover span{color:var(--mint-deep)}
+.manifesto-core .core-text{font-size:clamp(18px,1.66vw,26px);text-wrap:balance;line-height:1.28}
+.role-page .peer span{text-decoration:underline;text-decoration-thickness:.024em;text-underline-offset:.14em;text-decoration-color:#ccd8d6}
+.role-page .peer:hover span{text-decoration-color:currentColor}
+.role-back,.role-skip{min-height:28px}
+#scale .bento-main-top{margin:auto 0;padding:0}
+#scale .bento-geo-title{max-width:14em;text-wrap:balance;margin:0 auto}
+.bento-thesis-body{justify-content:center;align-items:flex-start;gap:18px}
+.bento-thesis-body h3{margin:0;font:550 clamp(21px,1.9vw,30px)/1.08 var(--font-display);letter-spacing:-.04em;text-wrap:balance}
+.bento-thesis-body p{margin:0;color:var(--ink-light-muted);font-size:clamp(15px,1.1vw,18px);line-height:1.48;text-wrap:pretty}
+.example-link{font-size:15px;color:var(--mint);font-weight:500;line-height:1.5}
+#bentoMetrics:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#scale .metric-caption{display:flex;min-height:32px;align-items:center;font-size:16px}
+#scale .metric-sub{font-size:clamp(16px,1.25vw,19px);line-height:1.37;text-wrap:pretty;max-width:29em;color:var(--ink-light)}
+#scale .metric-value{color:var(--mint)}
+.edition .task button{line-height:1.16;padding-right:3px;text-wrap:balance}
+.edition .news .article{grid-template-columns:21% 1fr;gap:4vw}
+.edition .article h3{max-width:35em;text-wrap:pretty}
+.edition .article:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.edition .task a{line-height:1.4}
+.case .byline{transition:border-color .2s}
+.case:hover .byline,.panel-copy a:hover{border-color:var(--mint-bright)}
+#contact .lead-form{padding:0;border:0;border-radius:0;background:transparent;gap:21px}
+#contact .form-roles{padding:0;gap:0;border:none;border-bottom:1px solid #ffffff36;border-radius:0;background:none;margin-bottom:6px}
+#contact .role-tab{height:46px;font-size:clamp(14px,1.16vw,17px);border-radius:0;border-bottom:2px solid transparent;background:none}
+#contact .role-tab.is-active{font-weight:500;border-color:var(--mint);color:var(--mint-bright)}
+#contact .field span{font-size:14px;color:#c1cecd}
+#contact .field :is(input,textarea,select){border-radius:8px;font:400 16px/1.45 var(--font-body);color:var(--ink-light);color-scheme:dark;min-width:0}
+#contact .field select{background:#101615;border:1px solid #ffffff30;padding:12px;width:100%;height:50px;cursor:pointer}
+#contact .field select:focus-visible{outline:1px solid var(--mint)}
+#contact :is(input,textarea)::placeholder{color:#8e9b99}
+#contact .form-consent{color:var(--ink-light-muted);font-size:13px;max-width:26em;text-wrap:pretty}
+#contact .contact-title{letter-spacing:-.045em;line-height:1.06}
+#contact .form-status:empty{display:none}
+#contact .contact-direct{margin-top:42px}
+@media(min-width:901px){
+ .bento-thesis-body{padding:12px 12px 12px 0}
+}
+@media(max-width:900px){
+ .manifesto-core .core-text{text-align:left}
+ #scale .bento-main-top{margin:0;padding:4px 0 12px}
+ .bento-thesis-body{gap:10px}
+}
+@media(max-width:730px){
+ .edition .news .article{grid-template-columns:1fr;gap:10px}
+ .edition .article time{grid-column:auto}
+ .manifesto-core .core-text{font-size:18px}
+ #scale .bento-metrics-head{flex-direction:row;align-items:center}
+ #scale .metric-caption{font-size:14px;min-height:34px}
+ #contact .lead-form{gap:17px}
+ #contact .form-roles{grid-template-columns:1fr 1.35fr 1fr}
+ #contact .role-tab{font-size:clamp(12px,3.55vw,15px)}
+ #contact .contact-direct{margin-top:21px}
+ #contact .form-row-2{grid-template-columns:1fr}
+ #contact .form-footer{margin:0}
+ .bento-thesis-body h3{font-size:21px}
+}
+@media(max-width:490px){
+ #scale .bento-thesis{display:block}
+ #scale .bento-thesis-visual{height:145px;margin-bottom:18px}
+ #scale .bento-thesis-body{padding:0 6px 10px 6px;gap:15px}
+ #scale .bento-thesis-body h3{font-size:24px}
+}
+
+#detail .more a{color:var(--mint-deep);text-align:left}
+#detail .more a:hover,#detail .more a:focus-visible{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:730px){
+ #leadMessage{min-height:110px}
+ #scale .bento-geo-title .text-mint{white-space:nowrap}
+ .role-page .sample-text{line-height:1.38}
+}
+#contact .lead-form select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#contact .form-row-2{min-width:0}
+#contact .form-row-2 .field{min-width:0}
+@media(min-width:731px){
+ #contact .form-row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* One link per role, with the original manifesto motion. */
+.manifesto-word{text-transform:uppercase}
+.manifesto-row .role-link{display:flex;align-items:center;gap:16px;width:fit-content;margin-bottom:12px;color:var(--ink-light);font:500 clamp(26px,2.25vw,38px)/1.08 var(--font-display);letter-spacing:-.043em}
+.role-cue{color:var(--mint);width:1em;flex:none;transition:transform .32s var(--ease)}
+.manifesto-row:is(:hover,:focus-visible) .role-cue{transform:translateX(6px)}
+@media(min-width:901px){
+ .manifesto-row-bottom .role-link{margin-left:auto}
+ .manifesto-row{align-items:center}
+ .roles-verbs .manifesto-word{font-size:clamp(3.3rem,8.8vw,8.8rem)}
+}
+@media(max-width:900px){
+ .manifesto-row-bottom{align-items:flex-start}
+ .manifesto-row .role-link{font-size:22px;margin-bottom:8px;gap:12px}
+ .manifesto-inner{padding-block:64px}
+ .roles-verbs .manifesto-word{font-size:15vw}
+}
+@media(prefers-reduced-motion:reduce){.role-cue{transition:none}}
+
+/* Industry directory */
+.edition .industries{padding-top:var(--pad)}
+.edition .industry-layout{display:grid;grid-template-columns:1fr 1fr;gap:6.5%;margin-top:clamp(38px,4.2vw,72px);align-items:start}
+.edition .industry-list{border-top:1px solid #ffffff3b}
+.edition .industry-list button{
+ position:relative;display:block;width:100%;padding-block:clamp(18px,1.58vw,27px);
+ text-align:left;color:#b1bfbe;border-bottom:1px solid #ffffff3b;
+ font-size:clamp(21px,1.94vw,32px);font-weight:480;line-height:1.16;letter-spacing:-.038em;
+ transition:color .22s;
+}
+.edition .industry-list button::after{content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:var(--mint);transform-origin:left;transform:scaleX(0);transition:transform .42s var(--ease)}
+.edition .industry-list button:hover{color:white}
+.edition .industry-list [aria-selected=true]{color:var(--mint-bright)}
+.edition .industry-list [aria-selected=true]::after{transform:scaleX(1)}
+/* The longest description sizes the shared grid, including after a font or width change. */
+.industry-detail{display:grid;grid-template-columns:minmax(0,1fr)}
+.industry-detail [role=tabpanel]{
+  grid-area:1 / 1;display:grid;grid-template-rows:auto 1fr auto;
+  grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;
+}
+.industry-detail [role=tabpanel][hidden]{visibility:hidden;pointer-events:none}
+.industry-detail img{width:100%;height:auto}
+.industry-detail p{font-size:clamp(17px,1.42vw,23px);line-height:1.4;max-width:31em;color:#e0e9e7;margin:24px 0;text-wrap:pretty}
+.edition .industry-detail .btn-pill-dark{height:46px;padding:0 23px;font-size:16px;color:var(--mint-bright)}
+.edition .industry-detail .btn-pill-dark:is(:hover,:focus-visible){color:#040809;background:var(--mint-bright)}
+@media(prefers-reduced-motion:no-preference){
+ .industry-detail [role=tabpanel]:not([hidden]) img{animation:sector-enter .44s var(--ease)}
+ @keyframes sector-enter{from{opacity:.62}}
+}
+@media(max-width:900px){
+ .edition .industry-layout{grid-template-columns:1fr;gap:22px;margin-top:26px}
+ .edition .industry-list button{font-size:clamp(17px,4.52vw,24px);padding-block:13px;min-height:46px}
+ .industry-detail img{max-width:540px}
+ .industry-detail p{margin:18px 0}
+ .industry-detail .btn-pill-dark{height:44px}
+}
+@media(prefers-reduced-motion:reduce){.edition .industry-list button::after{transition:none}}
+/* Only the open task offers an action. */
+.edition .task-actions{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:20px 0 26px}
+.edition .task .task-actions .plain{padding:10px 0}
+.edition .task .task-cta{display:inline-flex;align-items:center;margin:0;padding:11px 22px;min-height:46px;background:var(--ink);border-radius:40px;color:#fff;letter-spacing:-.018em;font-size:16px;font-weight:500;transition:background .22s}
+.edition .task .task-cta:hover,.edition .task .task-cta:focus-visible{background:var(--green);text-decoration:none}
+@media(max-width:540px){.edition .task-actions{flex-direction:column;align-items:flex-start;gap:3px}}
+
+/* The fixed header is already accounted for by scroll-padding on html. */
+#industries,#scale,#tasks,#contact,#manifesto{scroll-margin-top:0}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ #manifesto{scroll-margin-top:calc(-48vh - 76px)}
+}
+
+#industry-centre{scroll-margin-top:44px}
+
+/* Match the original 16:9 cover and its focal point with the portrait source.
+   Keep the existing transform on the parent, including pointer inertia. */
+.hero-plane-mid{container-type:size}
+.hero-plane-mid .hero-wheat{
+  position:absolute;inset:auto;top:50%;translate:0 -50%;
+  height:max(100cqh,56.25cqw);width:auto;max-width:none;
+  left:calc(78% - max(26.4cqw,46.94cqh));
+  object-fit:contain;filter:contrast(1.05) saturate(1.08) brightness(1.07);
+}
+@media (max-width:900px){
+  .hero-plane-mid .hero-wheat{left:calc(68% - max(16.4cqw,29.16cqh))}
+}
+@media (min-aspect-ratio: 19/10) and (min-width:901px){
+  .hero-plane-mid .hero-wheat{height:107cqh;left:calc(74% - 41cqh)}
+}
+.industry-detail img{display:block;width:100%;height:auto;aspect-ratio:2.48;object-fit:cover;border-radius:16px;background:#102123}
+#industry-logistics img{object-position:center 68%}
+#industry-agro img{object-position:center 55%}
+#industry-fish img{object-position:center 58%}
+.joint-media.poultry{background:#1c2422}
+.joint-media.poultry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:none}
+.detail-image img[src*="poultry-"]{object-position:72% 50%}
+@media(max-width:760px){.industry-detail img{aspect-ratio:2;max-width:none;border-radius:12px}}
+
+/* Additional room for the first screen on wide and 4K monitors. */
+@media(min-width:1700px) and (min-height:920px){
+  .hero-inner{width:min(84vw,2860px)}
+  .hero-content{max-width:45vw}
+  .hero-title{font-size:clamp(79px,min(5vw,8.65vh),190px)}
+  .hero-lead{font-size:clamp(20px,min(1.37vw,2.25vh),44px);max-width:27em;margin-top:1.45em}
+  .hero-actions{margin-top:min(2.6vw,4.5vh);gap:1vw}
+  .hero-actions a{font-size:clamp(16px,min(1.02vw,1.72vh),34px);height:3.4em;padding-inline:1.9em}
+}
+@media(min-width:3000px) and (min-height:1850px) and (max-aspect-ratio:19/10){
+  .hero-plane-mid .hero-wheat{height:94cqh;left:calc(74% - 38cqh);top:51%}
+}
+#detail-title[tabindex="-1"]:focus{outline:none}
+
+@media(min-width:1700px) and (min-height:920px){
+  .index .header-inner{width:min(84vw,2860px)}
+  .index .main-nav{gap:min(1.7vw,56px)}
+  .index .main-nav a,.index .btn-header{font-size:clamp(14px,.83vw,23px)}
+  .index .btn-header{height:2.85em;padding-inline:1.55em}
+  .index .header-inner .brand .apc-wordmark{width:clamp(220px,12.5vw,360px);height:auto}
+}

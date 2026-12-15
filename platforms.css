@@ -1,0 +1,125 @@
+/* The platform demo uses the real cabinet navigation. Its rail stays still while the contents scroll. */
+#products .panel{background-color:#061317}
+#products .panel.platform-cabinet .film{
+  height:70%;object-position:8% top;mask-image:linear-gradient(black 52%,transparent 100%)
+}
+#products .platform-cabinet:not(.expanded) .film{height:100%;object-position:23% top}
+#products .platform-cabinet.expanded:after{background:linear-gradient(0deg,#030c10fa 0%,#051316 26%,#05131628 51%,transparent 76%)}
+#products .bio-film.expanded .film{filter:none;object-position:50% 42%}
+#products .bio-film:after{background:linear-gradient(0deg,#040f11f5 0%,#031519a6 38%,transparent 76%)}
+.interpretation,.interpretation:before{position:absolute;inset:0}
+.interpretation{container-type:size;isolation:isolate;z-index:-2;overflow:hidden;pointer-events:none;background:#0a252b}
+.interpretation:before{
+  content:"";background:center / cover no-repeat url(assets/img/bilingvo-hall.webp);
+  filter:blur(3px) brightness(.66) saturate(.72);transform:scale(1.055);
+}
+#products .interpreting:after{background:linear-gradient(0deg,#031014 0%,#031014f5 27%,#031014bf 36%,transparent 58%)}
+.receiver{
+  container-type:inline-size;position:absolute;left:50%;top:6%;width:59cqh;
+  transform:translateX(-50%);border-radius:16% / 8%;
+  box-shadow:0 12px 45px #03151466;aspect-ratio:1/2;
+  background:linear-gradient(110deg,#5c6563 0%,#fff 11%,#424947 26%,#d1d7d4 43%,#4a514f 82%,#f1f3f2);
+}
+.receiver-screen{
+  position:absolute;inset:1.15% 2.3%;border-radius:14.5cqw;overflow:hidden;
+  background:#f4f6f5;box-shadow:0 0 0 1.65cqw #101615;
+  color:#112c2a;text-align:left;line-height:1.3;letter-spacing:-.02em;
+  font:500 5.2cqw/1.26 var(--font-display);
+}
+.receiver-top{
+  display:flex;align-items:center;justify-content:space-between;padding:0 8.2cqw;height:11cqw;
+  font-size:4cqw;font-weight:600;letter-spacing:-.025em;color:#141818;
+}
+.receiver-top svg{width:13.6cqw;height:4cqw}
+.receiver-top i{position:absolute;left:50%;transform:translateX(-50%);width:29%;height:7cqw;background:#080b0c;border-radius:20cqw}
+.interpreter-brand{display:flex;align-items:center;gap:3cqw;font:normal 7.5cqw/1.13 Georgia,serif;margin:3.2cqw 6.5cqw 0;color:#073f3b}
+.interpreter-brand img{display:block;width:15cqw;height:auto;mix-blend-mode:multiply}
+.listening{display:flex;align-items:center;gap:2.5cqw;color:#37625b;font-size:4.7cqw;margin:3cqw 6.5cqw 4cqw}
+.meter{height:6cqw;display:flex;align-items:center;gap:.9cqw}
+.meter i{height:65%;background:#008777;border-radius:.5cqw;width:.9cqw;transform-origin:center}
+.meter i:nth-child(2n){height:100%;--offset:-.34s}
+.meter i:nth-child(3n){height:48%;--offset:-.18s}
+.meter i:nth-child(5){--offset:-.53s}
+.speech{position:relative;display:grid;align-items:start;gap:2cqw;margin:0 4cqw}
+.phrase{grid-area:1/1;opacity:0;background:#fff;border-radius:5cqw;border:1px solid #e1e9e7;padding:4.4cqw;color:#536964;min-height:44cqw;--delay:0s}
+.phrase:first-child{opacity:1}
+.phrase:nth-child(2){--delay:5s}
+.phrase:nth-child(3){--delay:10s}
+.phrase [lang="en"]{margin-top:3cqw;font-size:6.1cqw;font-weight:560;letter-spacing:-.023em;color:#033f3c}
+.phrase [lang="en"] span{display:inline}
+.interpreting:not(.expanded) .interpretation{filter:brightness(.63) saturate(.7)}
+.interpreting:not(.expanded) .receiver{transform:translateX(-50%) translateY(3%) scale(.86);transform-origin:center top}
+@media(min-width:811px){
+ .interpretation{transition:filter .55s}
+ .receiver{transition:transform .65s var(--flow)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .interpreting.expanded .meter i{animation:syllables .55s var(--offset,0s) ease-in-out alternate infinite paused}
+ .interpreting.expanded .phrase{animation:transcript 15s var(--delay) ease-in-out infinite both paused}
+ .interpreting.expanded .phrase [lang="en"] span{animation:interpret 15s var(--delay) ease-out infinite both paused}
+ .interpreting.expanded .phrase [lang="en"] span+span{animation-delay:calc(var(--delay) + .62s)}
+ .interpreting.expanded.playing .phrase,.interpreting.expanded.playing .phrase [lang="en"] span,.interpreting.expanded.playing .meter i{animation-play-state:running}
+ .interpreting.expanded:not(.playing) .phrase,.interpreting.expanded:not(.playing) .phrase [lang="en"] span{animation:none}
+}
+@keyframes syllables{0%{transform:scaleY(.28)}50%{transform:scaleY(1)}100%{transform:scaleY(.42)}}
+@keyframes transcript{
+  0%{opacity:0;transform:translateY(9%)}
+  2%,30%{opacity:1;transform:translateY(0)}
+  33%,100%{opacity:0;transform:translateY(-13%)}
+}
+@keyframes interpret{0%,4%{opacity:0}7%,100%{opacity:1}}
+@media(max-width:1100px) and (min-width:811px){
+ #products .platform-cabinet.expanded:after{background:linear-gradient(0deg,#031014 30%,#031014c9 42%,transparent 70%)}
+ #products .interpreting:after{background:linear-gradient(0deg,#031014 32%,#031014ed 42%,transparent 56%)}
+ .receiver{width:54cqh;top:4%}
+}
+@media(max-width:810px){
+ #products .panel.expanded{height:clamp(406px,90vw,488px)}
+ #products .panel.platform-cabinet.expanded .film{height:65%;object-position:12% top}
+ #products .interpreting:after{background:linear-gradient(0deg,#031014 28%,#031014db 36%,transparent 54%)}
+ .receiver{width:56cqh;top:5%}
+ .interpreting:not(.expanded) .receiver{width:190px;top:-35px;left:75%}
+ .interpreting:not(.expanded):after{background:linear-gradient(90deg,#031014cb,#03101463)}
+ .platform-cabinet:not(.expanded):after{background:linear-gradient(90deg,#031014db,#03101457)}
+}
+@media(prefers-reduced-motion:reduce){
+ #products .panel,#products .panel .film,#products .panel-copy,.interpretation,.receiver{transition:none}
+}
+
+
+/* Isometric farm plan from the project's forum presentation. */
+.farm-diagram{
+ position:absolute;inset:0;z-index:-2;isolation:isolate;pointer-events:none;
+ container-type:size;background:linear-gradient(157deg,#35564b,#123431 42%,#041118 78%);
+}
+.farm-plan{position:absolute;width:83cqh;left:50%;top:3.5%;transform:translateX(-50%);aspect-ratio:4/3}
+.farm-plan img,.farm-plan svg{position:absolute;inset:0;width:100%;height:100%}
+.farm-plan img{filter:drop-shadow(0 15px 20px #021b1996)}
+.farm-plan svg{overflow:visible}
+.plan-ring{opacity:0;transform-origin:center;transform-box:fill-box}
+.plan-route{stroke-dasharray:1;stroke-dashoffset:1}
+.plan-dot{stroke-dasharray:.003 1.01;opacity:0}
+.bio-film:not(.expanded) .farm-plan{top:12%;width:70cqh;filter:brightness(.85)}
+#products .bio-film:after{background:linear-gradient(0deg,#031014 0%,#031014cc 27%,#03101433 39%,transparent 49%)}
+@media(min-width:811px) and (max-width:1100px){
+ .farm-plan{width:75cqh;top:3%}
+ #products .bio-film:after{background:linear-gradient(0deg,#031014 20%,#031014ed 36%,transparent 63%)}
+}
+@media(max-width:810px){
+ .farm-plan{width:min(92cqw,76cqh);top:4%}
+ .bio-film:not(.expanded) .farm-plan{width:65cqw;top:-30%;left:68%}
+ #products .bio-film:not(.expanded):after{background:linear-gradient(90deg,#031014b9,#03101445)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bio-film.expanded.playing .plan-route{animation:map-route var(--cycle,6s) linear infinite}
+ .bio-film.expanded.playing .plan-dot{animation:map-dot var(--cycle,6s) linear infinite}
+ .bio-film.expanded.playing .plan-ring{animation:map-ring var(--cycle,6s) linear infinite}
+ .bio-film.expanded.playing .arrival{animation-delay:3.4s}
+}
+@keyframes map-ring{0%,16%,100%{opacity:0;transform:scale(.9)}2%{opacity:1}14%{opacity:0;transform:scale(2.4)}}
+@keyframes map-route{0%,10%{stroke-dashoffset:1;opacity:1}58%,73%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes map-dot{0%,9%{opacity:0;stroke-dashoffset:0}10%{opacity:1;stroke-dashoffset:0}58%{opacity:1;stroke-dashoffset:-1}60%,100%{opacity:0;stroke-dashoffset:-1}}
+/* The product caption remains visible on short phone screens. */
+#products .panels.instant .panel,#products .panels.instant .panel-copy{transition:none}
+#products .panel[id]{scroll-margin-top:clamp(96px,calc(100vh - 76px - max(435px,36vw) - 16px),190px)}
+@media(max-width:810px){#products .panel[id]{scroll-margin-top:12px}}

@@ -1,0 +1,26 @@
+/* Square film with a central subject. Leave the lower third for the existing copy. */
+#products .panel.farm-story .film {
+  height:100%;object-fit:cover;object-position:50% 30%;
+}
+#products .bio-film.farm-story:after {
+  background:linear-gradient(0deg,#030e12 0%,#030f12ec 14%,#0311149c 32%,#0310121f 46%,transparent 62%)
+}
+#products .panel.farm-story:not(.expanded) .film {object-position:50% center}
+#products .panel.farm-story:not(.expanded):after {background:linear-gradient(0deg,#030e12f7 0%,#041114ce 26%,#0310121a 61%,transparent)}
+.detail-image img[src$="biopulse-pasture.webp"] {object-position:center 36%}
+@media(min-width:811px) and (max-width:1100px) {
+  #products .bio-film.farm-story:after {background:linear-gradient(0deg,#030e12 10%,#030e12ef 26%,transparent 58%)}
+}
+@media(max-width:810px) {
+  #products .panel.farm-story:not(.expanded) .film {object-position:center 43%}
+  #products .bio-film.farm-story:not(.expanded):after {background:linear-gradient(90deg,#031014ae,#03101442)}
+  #products .bio-film.farm-story.expanded:after {background:linear-gradient(0deg,#030f12 14%,#030f12ce 35%,transparent 62%)}
+}
+
+@media(min-width:811px) {
+  #products .panel.farm-story .film {transform-origin:50% 35%;transition:scale .65s cubic-bezier(.27,.64,.22,1)}
+  #products .panel.farm-story:not(.expanded) .film {scale:1.55}
+}
+@media(prefers-reduced-motion:reduce) {
+  #products .panel.farm-story .film {transition:none}
+}
